@@ -83,6 +83,6 @@ Build first. The [production routing tests](tests/productionServer.test.ts) need
 
 - [Failure fixtures](tests/liveAiFailure.test.ts) mock Gemini to exercise timeouts, cancellation, invalid JSON, truncation and provider errors. They cannot establish live model quality or end-to-end provider cancellation.
 - [Workflow tests](tests/e2e.test.tsx) exercise the UI in a simulated DOM. [Storage tests](tests/storage.test.ts) check restoration and validation.
-- **Known date-sensitive test.** [aiSchema.test.ts](tests/aiSchema.test.ts) treats 20 December 2026 as a valid event date. After that date the server rejects it as past, causing the boundary validation assertion to fail. A clock-controlled fixture would make the test reproducible.
+- [Schema boundaries](tests/aiSchema.test.ts) use a controlled local clock. The New Year cases check yesterday, today and tomorrow near both ends of the local day. To repeat the focused tests in PowerShell, set `$env:TZ = 'Asia/Kolkata'` or `$env:TZ = 'America/Los_Angeles'` in a fresh terminal and run `npm test -- tests/aiSchema.test.ts tests/dates.test.ts`.
 
 The repository contains no standalone project license. Confirm reuse terms with the maintainer.
