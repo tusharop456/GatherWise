@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import {
   validateAIProposalOutput,
   validateBudgetReductionOutput,
@@ -8,6 +8,15 @@ import { EventDetails } from '../src/types';
 import { toMinorUnits } from '../src/utils/budget';
 
 describe('Server AI Boundary & Schema Enforcement', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 9, 22, 0, 15));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   const mockEvent: EventDetails = {
     id: 'evt-test-1',
     name: 'Harish 50th Jubilee',
@@ -90,6 +99,14 @@ describe('Server AI Boundary & Schema Enforcement', () => {
     expect(res.valid).toBe(true);
     expect(res.result?.totalSavings).toBe(10000); // 40000 - 30000
     expect(res.result?.projectedPlannedTotal).toBe(110000); // 120000 - 10000
+  });
+
+  it.each([0, 23])('uses the local calendar at hour %i across New Year', hour => {
+    vi.setSystemTime(new Date(2027, 0, 1, hour, 30));
+    const accepts = (date: string) => validateEventPayload({ ...mockEvent, date }).valid;
+    expect(accepts('2026-12-31')).toBe(false);
+    expect(accepts('2027-01-01')).toBe(true);
+    expect(accepts('2027-01-02')).toBe(true);
   });
 
   it('validates incoming event payloads against boundary limits', () => {
