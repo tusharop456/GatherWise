@@ -4,6 +4,52 @@ Plan a wedding, birthday or community event in one browser workspace. Track plan
 
 **React 18 · TypeScript · Express · Vite · Vitest · optional Gemini**
 
+**Sample mode · Jaipur wedding for 250 guests**
+
+Watch a planner review a deterministic proposal, record a venue expense and complete a task. This disposable workspace uses **Replace All**, which resets spending and tasks. No Gemini requests were made.
+
+[![Jaipur wedding overview with budget, spending and upcoming deadlines](docs/assets/screenshots/updated.webp)](docs/assets/demos/walkthrough.mp4)
+
+**[Watch the walkthrough (MP4)](docs/assets/demos/walkthrough.mp4)** · [11-second preview](docs/assets/demos/preview.gif)
+
+<details>
+<summary>Explore the workflow · desktop and mobile</summary>
+
+**Edit the wedding details and guest count**
+
+![Edit the wedding details and guest count](docs/assets/screenshots/event.webp)
+
+**Review the sample allocation before replacing the plan**
+
+![Review the sample allocation before replacing the plan](docs/assets/screenshots/proposal.webp)
+
+**Compare category allocations against the ₹18 lakh limit**
+
+![Compare category allocations against the ₹18 lakh limit](docs/assets/screenshots/budget.webp)
+
+**Record a ₹1,25,000 venue expense**
+
+![Record a ₹1,25,000 venue expense](docs/assets/screenshots/edit.webp)
+
+**Check the timeline after completing a task**
+
+![Check the timeline after completing a task](docs/assets/screenshots/tasks.webp)
+
+<img src="docs/assets/screenshots/mobile.webp" width="300" alt="Updated wedding overview on a phone-sized screen">
+
+</details>
+
+### System architecture
+
+```mermaid
+flowchart LR
+  E[Event details] --> V[Express validation]
+  V --> S[Sample templates]
+  S --> R[React proposal review]
+  R -->|Merge or replace| P[Budget and tasks]
+  P --> L[(Browser localStorage)]
+```
+
 ## Try it without an API key
 
 Use Node.js 22.12+ or 24 LTS with npm. Node 26 also worked for the build and sample server. From the repository root, leave `GEMINI_API_KEY` unset and run the following in a clean checkout.
